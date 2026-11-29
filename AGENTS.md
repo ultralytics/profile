@@ -36,7 +36,7 @@ uv pip install -e ".[dev]" # install for development
 pytest                                                        # run everything, including the docstring doctests
 pytest tests -v                                               # run tests (pytest)
 python -m unittest discover tests -v                          # run tests (unittest)
-pytest tests -v --cov=./ --cov-report=xml:pytest-coverage.xml # coverage (CI command)
+pytest tests -v --cov --cov-report=xml:pytest-coverage.xml     # coverage (CI command)
 example-cli-command                                           # run the example CLI entry point
 ```
 
