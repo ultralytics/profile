@@ -94,6 +94,10 @@ version = { attr = "template.__version__" }
 addopts = "--doctest-modules --durations=30 --color=yes"
 norecursedirs = [".git", "dist", "build"]
 
+[tool.coverage.run]
+source = ["template"]  # measure the package only; counting the tests themselves inflates the result
+core = "sysmon"  # Python>=3.12 sys.monitoring, the fastest coverage tracer
+
 [tool.ruff]
 line-length = 120
 

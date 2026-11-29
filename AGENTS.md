@@ -33,11 +33,11 @@ After opening a PR:
 ```bash
 uv pip install -e ".[dev]" # install for development
 
-pytest                                                        # run everything, including the docstring doctests
-pytest tests -v                                               # run tests (pytest)
-python -m unittest discover tests -v                          # run tests (unittest)
-pytest tests -v --cov=./ --cov-report=xml:pytest-coverage.xml # coverage (CI command)
-example-cli-command                                           # run the example CLI entry point
+pytest                                                     # run everything, including the docstring doctests
+pytest tests -v                                            # run tests (pytest)
+python -m unittest discover tests -v                       # run tests (unittest)
+pytest tests -v --cov --cov-report=xml:pytest-coverage.xml # coverage (CI command)
+example-cli-command                                        # run the example CLI entry point
 ```
 
 CI matrix: Python 3.12/3.13/3.15 × ubuntu/macos/windows. It runs the tests four ways — pytest and unittest, each with and without coverage — plus the CLI entry point, so tests must pass under both runners. `addopts` includes `--doctest-modules`, so a bare `pytest` also executes every docstring example in `template/`; keep those examples runnable with only the declared dependencies.
