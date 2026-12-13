@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This is an Ultralytics Python project template (AGPL-3.0): a minimal, fully wired package meant to be copied and adapted for new projects. It closely mirrors [ultralytics/template](https://github.com/ultralytics/template); keep changes that apply to both in sync.
+Ultralytics Python project template; it mirrors [ultralytics/template](https://github.com/ultralytics/template) (minus its `publish.yml`), so keep changes that apply to both in sync.
 
 ## Core Principles (CRITICAL)
 
@@ -31,23 +29,23 @@ After opening a PR:
 ## Commands
 
 ```bash
-uv pip install -e ".[dev]" # install for development
-
-pytest                                                     # run everything, including the docstring doctests
-pytest tests -v                                            # run tests (pytest)
+uv pip install -e ".[dev]"                                 # install for development
+pytest                                                     # all tests plus docstring doctests
+pytest tests/test_with_pytest.py::test_add_numbers -v      # run one test
 python -m unittest discover tests -v                       # run tests (unittest)
 pytest tests -v --cov --cov-report=xml:pytest-coverage.xml # coverage (CI command)
 example-cli-command                                        # run the example CLI entry point
 ```
 
-CI matrix: Python 3.12/3.13/3.15 × ubuntu/macos/windows. It runs the tests four ways — pytest and unittest, each with and without coverage — plus the CLI entry point, so tests must pass under both runners. `addopts` includes `--doctest-modules`, so a bare `pytest` also executes every docstring example in `template/`; keep those examples runnable with only the declared dependencies.
-
-## Architecture
-
-`template/` is the package: `__init__.py` holds `__version__` (read by setuptools dynamic versioning in `pyproject.toml`), and `module1.py` holds the example `add_numbers()`/`main()` backing the `example-cli-command` entry point in `[project.scripts]`. `tests/` demonstrates the same tests in both pytest style (`test_with_pytest.py`) and unittest style (`test_with_unittest.py`). There is no publish workflow here — `ci.yml` tests and uploads coverage, and `format.yml` runs Ultralytics Actions on PRs.
+CI (`ci.yml`): Python 3.12/3.13/3.15 × ubuntu/macos/windows. It runs pytest and unittest, each with and without coverage, plus `example-cli-command`, so tests must pass under both runners. `addopts` includes `--doctest-modules`, so docstring examples in `template/` and `tests/` run as tests; keep them runnable with only the declared dependencies.
 
 ## Conventions
 
 - License headers (`# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license`) are added automatically by Ultralytics Actions — don't add or revert them manually.
 - Google-style docstrings, line length 120; formatting is auto-applied by `format.yml`.
-- `requires-python` is the single source of truth for the supported Python floor — never raise it, and leave ruff's `target-version` unset so it stays inferred from that one value.
+- `requires-python` is the single source of truth for the supported Python floor — never raise it, and leave ruff's `target-version` unset so it stays inferred from that one value. CI tests only 3.12+, so keep code 3.8-compatible by review.
+
+## Pitfalls
+
+- The package name `template` also appears in `pyproject.toml` (`name`, setuptools `include`, dynamic `version` attr, `[project.scripts]`, coverage `source`) and in the test imports; a rename must update all of them.
+- There is no publish workflow and `__version__` stays `0.0.0`; don't request version bumps.
