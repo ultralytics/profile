@@ -19,7 +19,7 @@
 # For comprehensive documentation and usage instructions, visit: https://docs.ultralytics.com
 
 [build-system]
-requires = ["setuptools>=84.2.1", "wheel"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 # Project settings -----------------------------------------------------------------------------------------------------
@@ -28,8 +28,9 @@ name = "template"  # Required
 dynamic = ["version"]
 description = "Ultralytics Template Python Package"  # Optional
 readme = "README.md"  # Optional
-requires-python = ">=3.8"
-license = { file = "LICENSE" }
+requires-python = ">=3.10"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 keywords = ["Ultralytics", "Template"]  # Optional
 authors = [
     { name = "Glenn Jocher", email = "glenn.jocher@ultralytics.com" } # Optional
@@ -42,10 +43,7 @@ classifiers = [# Optional, for a list of valid classifiers, see https://pypi.org
     "Intended Audience :: Developers",
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
